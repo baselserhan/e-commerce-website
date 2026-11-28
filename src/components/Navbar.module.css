@@ -226,17 +226,91 @@
 }
 
 @media (max-width: 900px) {
+  .navbar {
+    height: auto;
+    min-height: 80px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .logo {
+    order: 0;
+  }
+
+  .actions {
+    order: 1;
+    margin-left: auto;
+  }
+
   .navLinks {
-    display: none;
+    order: 2;
+    display: flex;
+    flex: 0 0 100%;
+    justify-content: center;
+    gap: clamp(16px, 5vw, 30px);
+    padding: 4px 0;
   }
 }
 
 @media (max-width: 600px) {
+  .navbar {
+    min-height: 70px;
+    padding: 10px 16px;
+  }
+
+  .logo {
+    font-size: 1.35rem;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
   .searchInput {
     display: none;
   }
+
+  .navbar .navLinks {
+    justify-content: flex-start;
+    gap: 24px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navbar .navLinks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navLink {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .signInBtn {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 360px) {
   .navbar {
-    height: 70px;
-    padding: 0 16px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .navbar .navLinks {
+    gap: 20px;
   }
 }
