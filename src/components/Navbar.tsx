@@ -23,6 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const { cartCount, setIsCartOpen } = useCart();
   const { user, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const pathname = usePathname();
@@ -32,6 +33,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   useEffect(() => {
     setLocalSearch(searchQuery);
   }, [searchQuery]);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
@@ -93,7 +98,23 @@ export const Navbar: React.FC<NavbarProps> = ({
         LUXURA<span className={styles.logoAccent}>.</span>
       </Link>
 
-      <ul className={styles.navLinks}>
+      <button
+        type="button"
+        className={styles.menuToggle}
+        aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={mobileMenuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMobileMenuOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      <ul
+        id="primary-navigation"
+        className={`${styles.navLinks} ${mobileMenuOpen ? styles.navLinksOpen : ''}`}
+      >
         {menuItems.map((item) => (
           <li key={item.path}>
             <Link
@@ -101,6 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className={`${styles.navLink} ${
                 isActive(item.path) ? styles.navLinkActive : ''
               }`}
+              onClick={() => setMobileMenuOpen(false)}
             >
               {item.label}
             </Link>
@@ -162,14 +184,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setDropdownOpen(!dropdownOpen)}
               className={styles.avatar}
               aria-label="Open User Menu"
+              aria-expanded={dropdownOpen}
             >
               {getInitials(user.name)}
             </button>
             {dropdownOpen && (
               <div className={styles.dropdown}>
-                <div style={{ padding: '8px 16px', fontSize: '0.8rem', color: 'var(--text-muted)', borderBottom: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ color: 'var(--text-primary)', fontWeight: 600, textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{user.name}</span>
-                  <span style={{ textTransform: 'capitalize', fontSize: '0.75rem' }}>Role: {user.role}</span>
+                <div className={styles.profileSummary}>
+                  <span className={styles.profileName}>{user.name}</span>
+                  <span className={styles.profileRole}>Role: {user.role}</span>
                 </div>
                 <Link
                   href="/dashboard"

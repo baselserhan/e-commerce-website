@@ -3,15 +3,17 @@
   top: 0;
   z-index: 50;
   width: 100%;
-  height: 80px;
+  min-height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
   padding: 0 4%;
   transition: all var(--transition-normal);
 }
 
 .logo {
+  flex-shrink: 0;
   font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -28,11 +30,21 @@
 
 .navLinks {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.4vw, 30px);
   list-style: none;
+  min-width: 0;
+}
+
+.navLinks li {
+  flex-shrink: 0;
 }
 
 .navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -65,7 +77,8 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .searchContainer {
@@ -80,7 +93,7 @@
   border-radius: var(--radius-full);
   padding: 8px 16px 8px 36px;
   font-size: 0.85rem;
-  width: 180px;
+  width: clamp(130px, 15vw, 180px);
   transition: all var(--transition-normal);
 }
 
@@ -88,7 +101,7 @@
   outline: none;
   border-color: var(--primary);
   background: rgba(255, 255, 255, 0.08);
-  width: 240px;
+  width: min(240px, 22vw);
   box-shadow: 0 0 10px rgba(212, 163, 89, 0.15);
 }
 
@@ -111,6 +124,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .cartButton:hover {
@@ -136,7 +151,6 @@
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
 }
 
-/* Profile Dropdown Styles */
 .profileMenu {
   position: relative;
   display: flex;
@@ -144,8 +158,9 @@
 }
 
 .avatar {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
   border-radius: var(--radius-full);
   background: var(--primary-light);
   border: 1px solid var(--primary);
@@ -180,6 +195,28 @@
   animation: fadeIn var(--transition-fast) forwards;
 }
 
+.profileSummary {
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.profileName {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.profileRole {
+  text-transform: capitalize;
+  font-size: 0.75rem;
+}
+
 .dropdownItem {
   padding: 10px 16px;
   font-size: 0.85rem;
@@ -193,6 +230,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
+  min-height: 44px;
 }
 
 .dropdownItem:hover {
@@ -210,13 +248,17 @@
   background: transparent;
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  padding: 8px 18px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-fast);
   white-space: nowrap;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .signInBtn:hover {
@@ -225,92 +267,129 @@
   background: var(--primary-light);
 }
 
-@media (max-width: 900px) {
+.menuToggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menuToggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+@media (max-width: 1100px) {
   .navbar {
-    height: auto;
-    min-height: 80px;
-    flex-wrap: wrap;
-    row-gap: 8px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    gap: 16px;
   }
 
-  .logo {
-    order: 0;
-  }
-
-  .actions {
+  .menuToggle {
+    display: flex;
     order: 1;
     margin-left: auto;
   }
 
   .navLinks {
-    order: 2;
-    display: flex;
-    flex: 0 0 100%;
-    justify-content: center;
-    gap: clamp(16px, 5vw, 30px);
-    padding: 4px 0;
-  }
-}
-
-@media (max-width: 600px) {
-  .navbar {
-    min-height: 70px;
-    padding: 10px 16px;
-  }
-
-  .logo {
-    font-size: 1.35rem;
-  }
-
-  .actions {
-    gap: 10px;
-  }
-
-  .searchInput {
     display: none;
-  }
-
-  .navbar .navLinks {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    z-index: 51;
+    padding: 12px 4% 18px;
+    flex-direction: column;
+    align-items: stretch;
     justify-content: flex-start;
-    gap: 24px;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    gap: 4px;
+    background: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
   }
 
-  .navbar .navLinks::-webkit-scrollbar {
-    display: none;
+  .navLinksOpen {
+    display: flex;
   }
 
   .navLink {
-    min-height: 40px;
-    display: inline-flex;
-    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
   }
 
-  .signInBtn {
-    padding: 8px 12px;
+  .navLinkActive {
+    background: var(--primary-light);
+  }
+
+  .navLinkActive::after {
+    display: none;
+  }
+
+  .actions {
+    order: 2;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 680px) {
   .navbar {
-    padding-right: 12px;
-    padding-left: 12px;
+    min-height: 68px;
+    gap: 8px;
+    padding: 8px 16px;
   }
 
   .logo {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+  }
+
+  .menuToggle {
+    margin-left: auto;
   }
 
   .actions {
     gap: 6px;
   }
 
-  .navbar .navLinks {
-    gap: 20px;
+  .searchContainer {
+    display: none;
+  }
+
+  .navLinks {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .logo {
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+  }
+
+  .actions {
+    gap: 2px;
+  }
+
+  .signInBtn {
+    padding: 7px 10px;
+    font-size: 0.8rem;
   }
 }
