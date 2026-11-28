@@ -347,6 +347,7 @@
 @media (max-width: 680px) {
   .navbar {
     min-height: 68px;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 8px 16px;
   }
@@ -360,11 +361,26 @@
   }
 
   .actions {
-    gap: 6px;
+    order: 2;
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    min-width: 0;
   }
 
   .searchContainer {
-    display: none;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .searchInput,
+  .searchInput:focus {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding-right: 12px;
   }
 
   .navLinks {
@@ -385,7 +401,7 @@
   }
 
   .actions {
-    gap: 2px;
+    gap: 6px;
   }
 
   .signInBtn {
