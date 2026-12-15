@@ -24,7 +24,7 @@ This project simulates a high-end online shopping platform with:
 - Product catalog and featured collection layout
 - Dynamic product cards with pricing and category metadata
 - Interactive shopping cart drawer
-- Multi-page ecommerce navigation
+- Multi-page e-commerce navigation
 - Authentication pages for sign-in and registration
 - Checkout flow and order journey
 - About, contact, dashboard, and admin sections
